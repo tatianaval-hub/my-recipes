@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>Вход</title>
 <button id="b">Войти через Яндекс</button>
-<pre id="o"></pre>
+<pre id="o" style="white-space:pre-wrap"></pre>
 <script>
 const CID = "8b7a6ef520d649e5b0bcf12bbb315833";
 const API = "https://d5d822ridijkct682gsr.c9rejyzt.apigw.yandexcloud.net";
@@ -13,13 +13,14 @@ document.getElementById("b").onclick = () => {
   location.href = "https://oauth.yandex.ru/authorize?response_type=token&client_id=" + CID + "&redirect_uri=" + encodeURIComponent(REDIRECT);
 };
 
-async function call(label, path, headers) {
+async function call(label, path, headers, limit) {
   try {
     const r = await fetch(API + path, { headers: headers });
-    const t = await r.text();
-    out.textContent += label + " [" + r.status + "]: " + t + "\n";
+    let t = await r.text();
+    if (limit && t.length > limit) t = t.slice(0, limit) + "...";
+    out.textContent += label + " [" + r.status + "]: " + t + "\n\n";
   } catch (e) {
-    out.textContent += label + " ошибка: " + e + "\n";
+    out.textContent += label + " ошибка: " + e + "\n\n";
   }
 }
 
@@ -29,8 +30,8 @@ if (token) {
   (async () => {
     const h = { Authorization: "OAuth " + token };
     await call("whoami", "/whoami", h);
-    await call("test с токеном", "/test", h);
-    await call("test без токена", "/test", {});
+    await call("recipes с токеном", "/recipes", h, 600);
+    await call("recipes без токена", "/recipes", {});
   })();
 }
 </script>
