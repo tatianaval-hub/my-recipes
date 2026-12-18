@@ -46,6 +46,8 @@ jobs:
           fs.writeFileSync('build-input/app-check.mjs',modules[0][1]);
           JS
           node --check build-input/app-check.mjs
+      - name: Add login test page
+        run: cp login-test.html dist/login-test.html
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
