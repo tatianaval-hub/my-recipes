@@ -13,12 +13,24 @@ document.getElementById("b").onclick = () => {
   location.href = "https://oauth.yandex.ru/authorize?response_type=token&client_id=" + CID + "&redirect_uri=" + encodeURIComponent(REDIRECT);
 };
 
+async function call(label, path, headers) {
+  try {
+    const r = await fetch(API + path, { headers: headers });
+    const t = await r.text();
+    out.textContent += label + " [" + r.status + "]: " + t + "\n";
+  } catch (e) {
+    out.textContent += label + " ошибка: " + e + "\n";
+  }
+}
+
 const token = new URLSearchParams(location.hash.slice(1)).get("access_token");
 if (token) {
   history.replaceState(null, "", location.pathname);
-  fetch(API + "/whoami", { headers: { Authorization: "OAuth " + token } })
-    .then(r => r.text())
-    .then(t => { out.textContent = t; })
-    .catch(e => { out.textContent = "Ошибка: " + e; });
+  (async () => {
+    const h = { Authorization: "OAuth " + token };
+    await call("whoami", "/whoami", h);
+    await call("test с токеном", "/test", h);
+    await call("test без токена", "/test", {});
+  })();
 }
 </script>
