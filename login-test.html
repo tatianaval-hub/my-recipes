@@ -6,8 +6,19 @@
 <script>
 const CID = "8b7a6ef520d649e5b0bcf12bbb315833";
 const API = "https://d5d822ridijkct682gsr.c9rejyzt.apigw.yandexcloud.net";
-const REDIRECT = "https://tatianaval-hub.github.io/my-recipes/";
+const REDIRECT = "https://tatianaval-hub.github.io/my-recipes/login-test.html";
+const out = document.getElementById("o");
+
 document.getElementById("b").onclick = () => {
-  location.href = "https://oauth.yandex.ru/authorize?response_type=token&client_id=" + CID;
+  location.href = "https://oauth.yandex.ru/authorize?response_type=token&client_id=" + CID + "&redirect_uri=" + encodeURIComponent(REDIRECT);
 };
+
+const token = new URLSearchParams(location.hash.slice(1)).get("access_token");
+if (token) {
+  history.replaceState(null, "", location.pathname);
+  fetch(API + "/whoami", { headers: { Authorization: "OAuth " + token } })
+    .then(r => r.text())
+    .then(t => { out.textContent = t; })
+    .catch(e => { out.textContent = "Ошибка: " + e; });
+}
 </script>
