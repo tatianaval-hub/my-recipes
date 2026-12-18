@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Вход</title>
+<button id="b">Войти через Яндекс</button>
+<pre id="o"></pre>
+<script>
+const CID = "8b7a6ef520d649e5b0bcf12bbb315833";
+const API = "https://d5d822ridijkct682gsr.c9rejyzt.apigw.yandexcloud.net";
+const REDIRECT = "https://tatianaval-hub.github.io/my-recipes/";
+document.getElementById("b").onclick = () => {
+  location.href = "https://oauth.yandex.ru/authorize?response_type=token&client_id=" + CID;
+};
+</script>
