@@ -48,6 +48,8 @@ jobs:
           node --check build-input/app-check.mjs
       - name: Add login test page
         run: cp login-test.html dist/login-test.html
+      - name: Add index test page
+        run: cp index-test.html dist/index-test.html
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
