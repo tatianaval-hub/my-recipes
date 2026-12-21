@@ -6,26 +6,30 @@
   <meta name="theme-color" content="#d94f2d">
   <title>Мои рецепты — облачная книга</title>
   <style>
-    :root{--accent:#d94f2d;--dark:#9e351e;--ink:#20201e;--muted:#706c65;--line:#e7e1d8;--bg:#f8f6f1;--card:#fff;--danger:#b62d2d;--shadow:0 10px 28px rgba(52,38,24,.08)}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.6}header{padding:28px 20px;background:linear-gradient(115deg,#bc3b21,#e96d37);color:#fff}.wrap{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:18px}h1{margin:0;font-size:clamp(1.65rem,4vw,2.35rem);letter-spacing:-.04em}.subtitle{margin:7px 0 0;opacity:.9}.account{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.email{font-size:.88rem;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.primary,.secondary{border:0;border-radius:10px;padding:10px 14px;font-weight:750;transition:transform .15s}.primary{background:var(--accent);color:#fff}.secondary{background:#eee9e1;color:var(--ink)}header .primary{background:#fff;color:var(--dark)}button:hover:not(:disabled){transform:translateY(-1px)}main{padding:24px 20px 54px}.toolbar{display:grid;grid-template-columns:1fr 205px auto;gap:12px;margin:0 0 22px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,79,45,.14)}textarea{min-height:96px;resize:vertical}.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}.card{display:flex;flex-direction:column;min-height:260px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}.card-image{height:118px;display:grid;place-items:center;background:linear-gradient(135deg,#f3a155,#d95030);background-size:cover;background-position:center;color:#fff;font-size:2.55rem}.card-body{display:flex;flex:1;flex-direction:column;padding:16px}.card h2{margin:0 0 8px;font-size:1.16rem;line-height:1.2}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:.85rem}.tag{padding:3px 8px;border-radius:999px;color:#a44721;background:#fff0e9;font-weight:700;font-size:.77rem}.card p{margin:12px 0;color:var(--muted);line-height:1.45;font-size:.91rem}.card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:auto}.text-button{border:0;background:transparent;color:var(--dark);padding:7px 0;font-weight:750}.favorite{color:#c46b10}.empty{grid-column:1/-1;padding:54px 20px;border:2px dashed #d8d1c8;border-radius:16px;color:var(--muted);text-align:center}.empty h2{color:var(--ink)}dialog{width:min(760px,calc(100% - 28px));max-height:calc(100vh - 28px);padding:0;border:0;border-radius:18px;box-shadow:0 24px 65px rgba(0,0,0,.27)}dialog::backdrop{background:rgba(25,20,15,.55)}.modal{max-height:calc(100vh - 28px);padding:24px;overflow:auto}.modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.modal h2{margin:0;font-size:1.42rem}.close{border:0;background:transparent;color:var(--muted);font-size:1.7rem;line-height:1}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}label{display:block;margin:0 0 6px;color:#47433e;font-weight:700;font-size:.9rem}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.detail-photo{width:100%;height:210px;display:grid;place-items:center;margin:0 0 19px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#f3a155,#d95030);background-size:cover;background-position:center;font-size:4rem}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail h3{margin:0 0 8px;font-size:1rem}.detail ul,.detail ol{margin:0;padding-left:21px;line-height:1.65}.detail-note{padding:12px;border-radius:10px;background:#fff6d7;white-space:pre-wrap;line-height:1.45}.auth-page{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#ffe7d6,transparent 35%),var(--bg)}.auth-card{width:min(440px,100%);padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}.auth-card h1{font-size:1.8rem}.auth-card p{color:var(--muted);line-height:1.45}.auth-card .primary{width:100%;margin-top:8px}.message{display:none;margin:14px 0 0;padding:10px 11px;border-radius:9px;line-height:1.4;font-size:.9rem}.message.show{display:block}.message.success{background:#e8f6ed;color:#1d653d}.message.error{background:#ffe9e7;color:#9b2920}.hidden{display:none!important}@media(max-width:620px){header{padding-top:22px}.top{align-items:flex-start;flex-direction:column}.account{width:100%;justify-content:space-between}.toolbar,.form-grid,.detail-grid{grid-template-columns:1fr}.full{grid-column:auto}.modal-actions{flex-wrap:wrap}.modal-actions>*{flex:1}.email{max-width:190px}}
+    :root{--accent:#d94f2d;--dark:#9e351e;--ink:#20201e;--muted:#706c65;--line:#e7e1d8;--bg:#f8f6f1;--card:#fff;--danger:#b62d2d;--shadow:0 10px 28px rgba(52,38,24,.08)}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.6}header{padding:28px 20px;background:linear-gradient(115deg,#bc3b21,#e96d37);color:#fff}.wrap{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:18px}h1{margin:0;font-size:clamp(1.65rem,4vw,2.35rem);letter-spacing:-.04em}.subtitle{margin:7px 0 0;opacity:.9}.account{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.email{font-size:.88rem;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.primary,.secondary{border:0;border-radius:10px;padding:10px 14px;font-weight:750;transition:transform .15s}.primary{background:var(--accent);color:#fff}.secondary{background:#eee9e1;color:var(--ink)}header .primary{background:#fff;color:var(--dark)}button:hover:not(:disabled){transform:translateY(-1px)}main{padding:24px 20px 54px}.toolbar{display:grid;grid-template-columns:1fr 205px auto;gap:12px;margin:0 0 22px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,79,45,.14)}textarea{min-height:96px;resize:vertical}.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}.card{display:flex;flex-direction:column;min-height:260px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}.card-image{height:118px;display:grid;place-items:center;background:linear-gradient(135deg,#f3a155,#d95030);background-size:cover;background-position:center;color:#fff;font-size:2.55rem}.card-body{display:flex;flex:1;flex-direction:column;padding:16px}.card h2{margin:0 0 8px;font-size:1.16rem;line-height:1.2}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:.85rem}.tag{padding:3px 8px;border-radius:999px;color:#a44721;background:#fff0e9;font-weight:700;font-size:.77rem}.kws{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0}.kw{padding:2px 8px;border-radius:999px;background:#eef1f6;color:#4a5568;font-size:.76rem;font-weight:700}.hint{margin:5px 0 0;color:var(--muted);font-size:.8rem}.card p{margin:12px 0;color:var(--muted);line-height:1.45;font-size:.91rem}.card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:auto}.text-button{border:0;background:transparent;color:var(--dark);padding:7px 0;font-weight:750}.favorite{color:#c46b10}.empty{grid-column:1/-1;padding:54px 20px;border:2px dashed #d8d1c8;border-radius:16px;color:var(--muted);text-align:center}.empty h2{color:var(--ink)}dialog{width:min(760px,calc(100% - 28px));max-height:calc(100vh - 28px);padding:0;border:0;border-radius:18px;box-shadow:0 24px 65px rgba(0,0,0,.27)}dialog::backdrop{background:rgba(25,20,15,.55)}.modal{max-height:calc(100vh - 28px);padding:24px;overflow:auto}.modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.modal h2{margin:0;font-size:1.42rem}.close{border:0;background:transparent;color:var(--muted);font-size:1.7rem;line-height:1}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}label{display:block;margin:0 0 6px;color:#47433e;font-weight:700;font-size:.9rem}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.detail-photo{width:100%;height:210px;display:grid;place-items:center;margin:0 0 19px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#f3a155,#d95030);background-size:cover;background-position:center;font-size:4rem}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail h3{margin:0 0 8px;font-size:1rem}.detail ul,.detail ol{margin:0;padding-left:21px;line-height:1.65}.detail-note{padding:12px;border-radius:10px;background:#fff6d7;white-space:pre-wrap;line-height:1.45}.auth-page{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#ffe7d6,transparent 35%),var(--bg)}.auth-card{width:min(440px,100%);padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}.auth-card h1{font-size:1.8rem}.auth-card p{color:var(--muted);line-height:1.45}.auth-card .primary{width:100%;margin-top:8px}.message{display:none;margin:14px 0 0;padding:10px 11px;border-radius:9px;line-height:1.4;font-size:.9rem}.message.show{display:block}.message.success{background:#e8f6ed;color:#1d653d}.message.error{background:#ffe9e7;color:#9b2920}.hidden{display:none!important}@media(max-width:620px){header{padding-top:22px}.top{align-items:flex-start;flex-direction:column}.account{width:100%;justify-content:space-between}.toolbar,.form-grid,.detail-grid{grid-template-columns:1fr}.full{grid-column:auto}.modal-actions{flex-wrap:wrap}.modal-actions>*{flex:1}.email{max-width:190px}}
   </style>
 </head>
 <body>
   <section class="auth-page" id="authPage"><div class="auth-card"><h1>Мои рецепты</h1><p>Облачная кулинарная книга. Войдите через Яндекс ID, чтобы рецепты были доступны на всех устройствах.</p><button class="primary" id="yandexLogin">Войти через Яндекс</button><div id="authMessage" class="message" role="status"></div></div></section>
-  <section id="appPage" class="hidden"><header><div class="wrap top"><div><h1>Мои рецепты</h1><p class="subtitle" id="syncStatus">Синхронизация с облаком…</p></div><div class="account"><span class="email" id="userEmail"></span><button id="newRecipe" class="primary">+ Добавить рецепт</button><button id="importBtn" class="secondary">Импорт из JSON</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button id="logoutBtn" class="secondary">Выйти</button></div></div></header><main class="wrap"><div class="toolbar"><input id="search" type="search" placeholder="Поиск по названию и ингредиентам…"><select id="categoryFilter"><option value="">Все категории</option></select><button id="favoritesOnly" class="secondary">☆ Избранное</button></div><section id="recipeList" class="recipes" aria-live="polite"></section></main></section>
-  <dialog id="recipeDialog"><form class="modal" id="recipeForm" method="dialog"><div class="modal-header"><h2 id="formTitle">Новый рецепт</h2><button type="button" class="close" data-close aria-label="Закрыть">×</button></div><input id="recipeId" type="hidden"><div class="form-grid"><div class="full"><label for="title">Название *</label><input id="title" maxlength="120" required placeholder="Например, борщ со сметаной"></div><div><label for="category">Категория</label><input id="category" list="categoryList" maxlength="50" placeholder="Например, супы"><datalist id="categoryList"><option>Завтраки</option><option>Супы</option><option>Салаты</option><option>Основные блюда</option><option>Выпечка</option><option>Десерты</option><option>Напитки</option></datalist></div><div><label for="time">Время приготовления, мин.</label><input id="time" type="number" min="0" max="9999" placeholder="Не указано"></div><div><label for="servings">Порций</label><input id="servings" type="number" min="1" max="999" placeholder="Не указано"></div><div><label for="image">Ссылка на фото</label><input id="image" type="url" placeholder="https://…"></div><div class="full"><label for="source">Источник рецепта</label><input id="source" type="url" placeholder="https://…"></div><div class="full"><label for="description">Краткое описание</label><textarea id="description" placeholder="Чем хорош этот рецепт?"></textarea></div><div><label for="ingredients">Ингредиенты *</label><textarea id="ingredients" required placeholder="Один ингредиент на строку"></textarea></div><div><label for="steps">Шаги приготовления *</label><textarea id="steps" required placeholder="Один шаг на строку"></textarea></div><div class="full"><label for="notes">Личная заметка</label><textarea id="notes" placeholder="Например: в следующий раз добавить меньше соли."></textarea></div><div class="full checkline"><input id="favorite" type="checkbox"><label for="favorite" style="margin:0">Добавить в избранное</label></div></div><div class="modal-actions"><button class="secondary" type="button" data-close>Отмена</button><button class="primary" id="saveBtn" type="submit">Сохранить в облако</button></div></form></dialog>
+  <section id="appPage" class="hidden"><header><div class="wrap top"><div><h1>Мои рецепты</h1><p class="subtitle" id="syncStatus">Синхронизация с облаком…</p></div><div class="account"><span class="email" id="userEmail"></span><button id="newRecipe" class="primary">+ Добавить рецепт</button><button id="importBtn" class="secondary">Импорт из JSON</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button id="logoutBtn" class="secondary">Выйти</button></div></div></header><main class="wrap"><div class="toolbar"><input id="search" type="search" placeholder="Поиск: слова или ключевые слова…"><select id="categoryFilter"><option value="">Все категории</option></select><button id="favoritesOnly" class="secondary">☆ Избранное</button></div><section id="recipeList" class="recipes" aria-live="polite"></section></main></section>
+  <dialog id="recipeDialog"><form class="modal" id="recipeForm" method="dialog"><div class="modal-header"><h2 id="formTitle">Новый рецепт</h2><button type="button" class="close" data-close aria-label="Закрыть">×</button></div><input id="recipeId" type="hidden"><div class="form-grid"><div class="full"><label for="title">Название *</label><input id="title" maxlength="120" required placeholder="Например, борщ со сметаной"></div><div><label for="category">Категория</label><input id="category" list="categoryList" maxlength="50" placeholder="Например, супы"><datalist id="categoryList"><option>Завтраки</option><option>Супы</option><option>Салаты</option><option>Основные блюда</option><option>Выпечка</option><option>Десерты</option><option>Напитки</option></datalist></div><div><label for="time">Время приготовления, мин.</label><input id="time" type="number" min="0" max="9999" placeholder="Не указано"></div><div><label for="servings">Порций</label><input id="servings" type="number" min="1" max="999" placeholder="Не указано"></div><div><label for="image">Ссылка на фото</label><input id="image" type="url" placeholder="https://…"></div><div class="full"><label for="source">Источник рецепта</label><input id="source" type="url" placeholder="https://…"></div><div class="full"><label for="keywords">Ключевые слова</label><input id="keywords" maxlength="300" placeholder="борщ, суп, быстро"><p class="hint">Через пробел, запятую или точку с запятой.</p></div><div class="full"><label for="description">Краткое описание</label><textarea id="description" placeholder="Чем хорош этот рецепт?"></textarea></div><div><label for="ingredients">Ингредиенты *</label><textarea id="ingredients" required placeholder="Один ингредиент на строку"></textarea></div><div><label for="steps">Шаги приготовления *</label><textarea id="steps" required placeholder="Один шаг на строку"></textarea></div><div class="full"><label for="notes">Личная заметка</label><textarea id="notes" placeholder="Например: в следующий раз добавить меньше соли."></textarea></div><div class="full checkline"><input id="favorite" type="checkbox"><label for="favorite" style="margin:0">Добавить в избранное</label></div></div><div class="modal-actions"><button class="secondary" type="button" data-close>Отмена</button><button class="primary" id="saveBtn" type="submit">Сохранить в облако</button></div></form></dialog>
   <dialog id="detailDialog"><div class="modal detail" id="detailContent"></div></dialog>
   <script>
   (function(){
     const CLIENT_ID='8b7a6ef520d649e5b0bcf12bbb315833';
     const API='https://d5d822ridijkct682gsr.c9rejyzt.apigw.yandexcloud.net';
     const REDIRECT=location.origin+location.pathname;
-    let token=null,recipes=[],onlyFavorites=false;
+    let token=null,recipes=[],onlyFavorites=false,shownId=null;
     const $=id=>document.getElementById(id);
     const escapeHtml=(v='')=>{const d=document.createElement('div');d.textContent=v;return d.innerHTML};
     const lines=(v='')=>String(v||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const parseKeywords=v=>[...new Set(String(v||'').split(/[\s,;]+/).map(x=>x.trim().toLocaleLowerCase('ru')).filter(Boolean))];
+    const kwHtml=(r,max,style)=>{const k=parseKeywords(r.keywords).slice(0,max||50);return k.length?`<div class="kws"${style?` style="${style}"`:''}>${k.map(x=>`<span class="kw">${escapeHtml(x)}</span>`).join('')}</div>`:''};
     const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
     const photoStyle=u=>{const s=safeUrl(u);return s?`style="background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),url('${s.replace(/['"()\\\s]/g,c=>encodeURIComponent(c))}')"`:''};
     const fmtMeta=r=>[r.cooking_time?`${r.cooking_time} мин`:'',r.servings?`${r.servings} порц.`:''].filter(Boolean).map(escapeHtml).join(' · ');
+    const recipeHash=id=>'#recipe='+encodeURIComponent(id);
+    const recipeUrl=id=>location.origin+location.pathname+recipeHash(id);
     function msg(t,type='success'){const x=$('authMessage');x.textContent=t;x.className=`message show ${type}`}
     function status(t){$('syncStatus').textContent=t}
     function visible(v){$('authPage').classList.toggle('hidden',v);$('appPage').classList.toggle('hidden',!v)}
@@ -44,25 +48,37 @@
     }
     function logout(){sessionStorage.removeItem('yt');token=null;recipes=[];visible(false)}
 
-    function shareText(r){const meta=[r.category?`Категория: ${r.category}`:'',r.cooking_time?`Время приготовления: ${r.cooking_time} мин`:'',r.servings?`Порций: ${r.servings}`:''].filter(Boolean);return [r.title,...meta,r.description||'','Ингредиенты:',...lines(r.ingredients),'','Приготовление:',...lines(r.steps).map((s,i)=>`${i+1}. ${s}`),...(r.notes?['','Заметка:',r.notes]:[])].join('\n')}
-    async function shareRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;const text=shareText(r);try{if(navigator.share){await navigator.share({title:r.title,text});return}await navigator.clipboard.writeText(text);alert('Текст рецепта скопирован в буфер обмена.')}catch(err){if(err&&err.name==='AbortError')return;alert('Не удалось поделиться. Скопируйте рецепт вручную из окна просмотра.')}}
+    async function shareRecipe(id){
+      const r=recipes.find(x=>x.id===id);if(!r)return;
+      const url=recipeUrl(id);
+      try{
+        if(navigator.share){await navigator.share({title:r.title,text:r.title,url});return}
+        await navigator.clipboard.writeText(url);
+        alert('Ссылка на рецепт скопирована:\n'+url);
+      }catch(err){
+        if(err&&err.name==='AbortError')return;
+        window.prompt('Скопируйте ссылку на рецепт:',url);
+      }
+    }
 
     function render(){
       const q=$('search').value.trim().toLocaleLowerCase('ru');
+      const tokens=q.split(/[\s,;]+/).filter(Boolean);
       const old=$('categoryFilter').value;
       const cats=[...new Set(recipes.map(r=>r.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
       $('categoryFilter').innerHTML='<option value="">Все категории</option>'+cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       $('categoryFilter').value=old;
       const cat=$('categoryFilter').value;
       const shown=recipes.filter(r=>{
-        const searchable=[r.title,r.description,r.ingredients,r.category,r.notes].filter(Boolean).join(' ').toLocaleLowerCase('ru');
-        return (!q||searchable.includes(q))&&(!cat||r.category===cat)&&(!onlyFavorites||r.is_favorite);
+        const searchable=[r.title,r.description,r.ingredients,r.category,r.notes,r.keywords].filter(Boolean).join(' ').toLocaleLowerCase('ru');
+        return tokens.every(t=>searchable.includes(t))&&(!cat||r.category===cat)&&(!onlyFavorites||r.is_favorite);
       }).sort((a,b)=>Number(b.is_favorite)-Number(a.is_favorite)||new Date(b.updated_at)-new Date(a.updated_at));
       $('recipeList').innerHTML=shown.length?shown.map(r=>`<article class="card" data-card-view="${escapeHtml(r.id)}" tabindex="0" role="button" aria-label="Открыть рецепт: ${escapeHtml(r.title)}">
         <div class="card-image" ${photoStyle(r.image_url)}>${safeUrl(r.image_url)?'':'🍲'}</div>
         <div class="card-body">
           <h2>${escapeHtml(r.title)} ${r.is_favorite?'<span class="favorite">★</span>':''}</h2>
           <div class="meta">${r.category?`<span class="tag">${escapeHtml(r.category)}</span>`:''}<span>${fmtMeta(r)}</span></div>
+          ${kwHtml(r,6)}
           ${r.description?`<p>${escapeHtml(r.description.slice(0,150))}${r.description.length>150?'…':''}</p>`:'<p>Без описания</p>'}
           <div class="card-actions">
             <button class="text-button" data-view="${escapeHtml(r.id)}">Открыть</button>
@@ -72,24 +88,35 @@
       </article>`).join(''):`<div class="empty"><h2>${recipes.length?'Ничего не найдено':'Здесь пока нет рецептов'}</h2><p>${recipes.length?'Измените поиск или фильтр.':'Нажмите «Добавить рецепт», чтобы создать первую карточку.'}</p></div>`;
     }
 
+    function openFromHash(){
+      const m=location.hash.match(/^#recipe=([^&]+)$/);
+      if(!m||!token)return;
+      let id;try{id=decodeURIComponent(m[1])}catch(e){return}
+      if(shownId===id)return;
+      if(recipes.some(r=>r.id===id))detail(id);
+      else status('Рецепт по ссылке не найден или недоступен');
+    }
     async function load(){
       status('Загрузка рецептов…');
-      try{const d=await api('GET','/recipes');recipes=(d&&d.recipes)||[];status('Все изменения сохранены в облаке Яндекса');render()}
+      try{const d=await api('GET','/recipes');recipes=(d&&d.recipes)||[];status('Все изменения сохранены в облаке Яндекса');render();openFromHash()}
       catch(e){status('Ошибка загрузки: '+e.message)}
     }
     function clearForm(){$('recipeForm').reset();$('recipeId').value='';$('formTitle').textContent='Новый рецепт'}
-    function edit(id){const r=recipes.find(x=>x.id===id);if(!r)return;$('formTitle').textContent='Править рецепт';$('recipeId').value=r.id;$('title').value=r.title||'';$('category').value=r.category||'';$('time').value=r.cooking_time||'';$('servings').value=r.servings||'';$('image').value=r.image_url||'';$('source').value=r.source_url||'';$('description').value=r.description||'';$('ingredients').value=r.ingredients||'';$('steps').value=r.steps||'';$('notes').value=r.notes||'';$('favorite').checked=!!r.is_favorite;$('recipeDialog').showModal()}
+    function edit(id){const r=recipes.find(x=>x.id===id);if(!r)return;$('formTitle').textContent='Править рецепт';$('recipeId').value=r.id;$('title').value=r.title||'';$('category').value=r.category||'';$('time').value=r.cooking_time||'';$('servings').value=r.servings||'';$('image').value=r.image_url||'';$('source').value=r.source_url||'';$('keywords').value=parseKeywords(r.keywords).join(', ');$('description').value=r.description||'';$('ingredients').value=r.ingredients||'';$('steps').value=r.steps||'';$('notes').value=r.notes||'';$('favorite').checked=!!r.is_favorite;$('recipeDialog').showModal()}
     function detail(id){
       const r=recipes.find(x=>x.id===id);if(!r)return;
       const src=safeUrl(r.source_url);
-      $('detailContent').innerHTML=`<div class="modal-header"><div><h2>${escapeHtml(r.title)} ${r.is_favorite?'<span class="favorite">★</span>':''}</h2><div class="meta" style="margin-top:8px">${fmtMeta(r)}</div></div><button class="close" data-detail-close aria-label="Закрыть">×</button></div><div class="detail-photo" ${photoStyle(r.image_url)}>${safeUrl(r.image_url)?'':'🍲'}</div>${r.description?`<p style="line-height:1.5;color:var(--muted)">${escapeHtml(r.description)}</p>`:''}<div class="detail-grid"><section><h3>Ингредиенты</h3><ul>${lines(r.ingredients).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></section><section><h3>Приготовление</h3><ol>${lines(r.steps).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol></section></div>${r.notes?`<section style="margin-top:21px"><h3>Личная заметка</h3><div class="detail-note">${escapeHtml(r.notes)}</div></section>`:''}<div class="modal-actions"><button class="secondary" data-detail-close>Закрыть</button><button class="secondary" data-share="${escapeHtml(r.id)}">Поделиться</button>${src?`<a class="primary" style="text-decoration:none" href="${escapeHtml(src)}" target="_blank" rel="noopener">Источник</a>`:''}<button class="primary" data-detail-edit="${escapeHtml(r.id)}">Править</button></div>`;
-      $('detailDialog').showModal();
+      $('detailContent').innerHTML=`<div class="modal-header"><div><h2>${escapeHtml(r.title)} ${r.is_favorite?'<span class="favorite">★</span>':''}</h2><div class="meta" style="margin-top:8px">${fmtMeta(r)}</div></div><button class="close" data-detail-close aria-label="Закрыть">×</button></div><div class="detail-photo" ${photoStyle(r.image_url)}>${safeUrl(r.image_url)?'':'🍲'}</div>${r.description?`<p style="line-height:1.5;color:var(--muted)">${escapeHtml(r.description)}</p>`:''}${kwHtml(r,50,'margin:0 0 18px')}<div class="detail-grid"><section><h3>Ингредиенты</h3><ul>${lines(r.ingredients).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></section><section><h3>Приготовление</h3><ol>${lines(r.steps).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol></section></div>${r.notes?`<section style="margin-top:21px"><h3>Личная заметка</h3><div class="detail-note">${escapeHtml(r.notes)}</div></section>`:''}<div class="modal-actions"><button class="secondary" data-detail-close>Закрыть</button><button class="secondary" data-share="${escapeHtml(r.id)}">Поделиться</button>${src?`<a class="primary" style="text-decoration:none" href="${escapeHtml(src)}" target="_blank" rel="noopener">Источник</a>`:''}<button class="primary" data-detail-edit="${escapeHtml(r.id)}">Править</button></div>`;
+      if(!$('detailDialog').open)$('detailDialog').showModal();
+      shownId=id;
+      history.replaceState(null,'',recipeHash(id));
     }
 
     async function save(e){
       e.preventDefault();
       const id=$('recipeId').value;
-      const p={title:$('title').value.trim(),category:$('category').value.trim()||null,cooking_time:$('time').value?Number($('time').value):null,servings:$('servings').value?Number($('servings').value):null,image_url:$('image').value.trim()||null,source_url:$('source').value.trim()||null,description:$('description').value.trim()||null,ingredients:$('ingredients').value.trim(),steps:$('steps').value.trim(),notes:$('notes').value.trim()||null,is_favorite:$('favorite').checked};
+      const kw=parseKeywords($('keywords').value).join(', ');
+      const p={title:$('title').value.trim(),category:$('category').value.trim()||null,cooking_time:$('time').value?Number($('time').value):null,servings:$('servings').value?Number($('servings').value):null,image_url:$('image').value.trim()||null,source_url:$('source').value.trim()||null,keywords:kw||null,description:$('description').value.trim()||null,ingredients:$('ingredients').value.trim(),steps:$('steps').value.trim(),notes:$('notes').value.trim()||null,is_favorite:$('favorite').checked};
       $('saveBtn').disabled=true;status('Сохранение в облако…');
       try{
         if(id)await api('PUT','/recipes/'+encodeURIComponent(id),p);else await api('POST','/recipes',p);
@@ -98,7 +125,7 @@
       finally{$('saveBtn').disabled=false}
     }
 
-    const FIELDS=['title','category','cooking_time','servings','image_url','source_url','description','ingredients','steps','notes','is_favorite'];
+    const FIELDS=['title','category','cooking_time','servings','image_url','source_url','keywords','description','ingredients','steps','notes','is_favorite'];
     async function importJson(file){
       let arr;
       try{arr=JSON.parse(await file.text())}catch(e){alert('Файл не похож на JSON.');return}
@@ -116,7 +143,11 @@
       await load();
     }
 
-    $('yandexLogin').addEventListener('click',()=>{location.href='https://oauth.yandex.ru/authorize?response_type=token&client_id='+CLIENT_ID+'&redirect_uri='+encodeURIComponent(REDIRECT)});
+    $('yandexLogin').addEventListener('click',()=>{
+      const m=location.hash.match(/^#(recipe=[A-Za-z0-9_-]+)$/);
+      const st=m?'&state='+encodeURIComponent(m[1]):'';
+      location.href='https://oauth.yandex.ru/authorize?response_type=token&client_id='+CLIENT_ID+'&redirect_uri='+encodeURIComponent(REDIRECT)+st;
+    });
     $('newRecipe').addEventListener('click',()=>{clearForm();$('recipeDialog').showModal()});
     document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',()=>$('recipeDialog').close()));
     $('recipeForm').addEventListener('submit',save);
@@ -151,18 +182,28 @@
       if(e.target.dataset.detailEdit){const id=e.target.dataset.detailEdit;$('detailDialog').close();edit(id)}
       if(e.target.dataset.share)shareRecipe(e.target.dataset.share);
     });
+    $('detailDialog').addEventListener('close',()=>{
+      shownId=null;
+      if(/^#recipe=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+    });
+    window.addEventListener('hashchange',()=>{if(token&&recipes.length)openFromHash()});
 
     async function start(){
       const h=new URLSearchParams(location.hash.slice(1));
       if(h.get('access_token')){
         sessionStorage.setItem('yt',JSON.stringify({t:h.get('access_token'),e:Date.now()+(Number(h.get('expires_in'))||3600)*1000}));
-        history.replaceState(null,'',location.pathname);
+        const st=h.get('state')||'';
+        history.replaceState(null,'',location.pathname+(/^recipe=[A-Za-z0-9_-]+$/.test(st)?'#'+st:''));
       } else if(h.get('error')){
         msg('Вход не выполнен: '+(h.get('error_description')||h.get('error')),'error');
         history.replaceState(null,'',location.pathname);
       }
       try{const s=JSON.parse(sessionStorage.getItem('yt')||'null');if(s&&s.e>Date.now())token=s.t}catch(e){}
-      if(!token){visible(false);return}
+      if(!token){
+        visible(false);
+        if(/^#recipe=/.test(location.hash))msg('Войдите через Яндекс, чтобы открыть рецепт по ссылке.');
+        return;
+      }
       try{
         const w=await api('GET','/whoami');
         $('userEmail').textContent=(w&&w.login)||'';
