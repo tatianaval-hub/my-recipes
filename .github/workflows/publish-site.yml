@@ -16,40 +16,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Build local Supabase library
+      - name: Check app syntax
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p build-input dist/vendor
-          cd build-input
-          npm init -y
-          npm install --save-exact @supabase/supabase-js@2.118.0 esbuild@0.25.0
-          printf '%s\n' 'export { createClient } from "@supabase/supabase-js";' > entry.js
-          ./node_modules/.bin/esbuild entry.js --bundle --platform=browser --format=esm --target=es2022 --legal-comments=inline --metafile=meta.json --outfile=../dist/vendor/supabase.js
+          mkdir -p build-input
           node --input-type=module <<'JS'
           import fs from 'node:fs';
-          const meta=JSON.parse(fs.readFileSync('meta.json','utf8'));
-          for(const output of Object.values(meta.outputs))for(const dependency of output.imports)if(dependency.external)throw new Error('External dependency: '+dependency.path);
+          const html=fs.readFileSync('index.html','utf8');
+          const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+          if(scripts.length!==1)throw new Error('Expected exactly one script in index.html.');
+          if(/supabase|esm\.sh/i.test(html))throw new Error('Supabase or esm.sh reference found in index.html.');
+          fs.writeFileSync('build-input/app-check.js',scripts[0][1]);
           JS
-          cp package-lock.json ../dist/vendor/build-package-lock.json
-      - name: Prepare full recipe app and check syntax
-        shell: bash
+          node --check build-input/app-check.js
+      - name: Prepare site
         run: |
-          set -euo pipefail
-          node --check prepare-full-version.mjs
-          node prepare-full-version.mjs
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          const html=fs.readFileSync('dist/index.html','utf8');
-          const modules=[...html.matchAll(/<script\b[^>]*\btype\s*=\s*["']module["'][^>]*>([\s\S]*?)<\/script\s*>/gi)];
-          if(modules.length!==1)throw new Error('Expected one application module.');
-          fs.writeFileSync('build-input/app-check.mjs',modules[0][1]);
-          JS
-          node --check build-input/app-check.mjs
-      - name: Add login test page
-        run: cp login-test.html dist/login-test.html
-      - name: Add index test page
-        run: cp index-test.html dist/index-test.html
+          mkdir -p dist
+          cp index.html dist/index.html
+          cp login-test.html dist/login-test.html
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
