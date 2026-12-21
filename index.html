@@ -48,13 +48,14 @@
     }
     function logout(){sessionStorage.removeItem('yt');token=null;recipes=[];visible(false)}
 
-    async function shareRecipe(id){
+    async function shareRecipe(id,btn){
       const r=recipes.find(x=>x.id===id);if(!r)return;
       const url=recipeUrl(id);
+      const touch=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
       try{
-        if(navigator.share){await navigator.share({title:r.title,text:r.title,url});return}
+        if(touch&&navigator.share){await navigator.share({title:r.title,text:r.title,url});return}
         await navigator.clipboard.writeText(url);
-        alert('Ссылка на рецепт скопирована:\n'+url);
+        if(btn){const old=btn.textContent;btn.textContent='Ссылка скопирована';setTimeout(()=>{btn.textContent=old},2000)}
       }catch(err){
         if(err&&err.name==='AbortError')return;
         window.prompt('Скопируйте ссылку на рецепт:',url);
@@ -180,7 +181,7 @@
       if(e.target===$('detailDialog')){$('detailDialog').close();return}
       if(e.target.dataset.detailClose!==undefined)$('detailDialog').close();
       if(e.target.dataset.detailEdit){const id=e.target.dataset.detailEdit;$('detailDialog').close();edit(id)}
-      if(e.target.dataset.share)shareRecipe(e.target.dataset.share);
+      if(e.target.dataset.share)shareRecipe(e.target.dataset.share,e.target);
     });
     $('detailDialog').addEventListener('close',()=>{
       shownId=null;
